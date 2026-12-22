@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中國新年三單元活動</title>
+<style>
+:root{color-scheme:dark;--bg:#141b3d;--card:#fff8ec;--ink:#2b1a12;--red:#c8102e;--gold:#f5b921;--gold2:#ffd968;--mut:#c9cdea;--ok:#1f9d55;--bad:#d92d20;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#2a3570,var(--bg) 60%);color:#fff;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+img{display:block;max-width:100%}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(16,21,48,.94);backdrop-filter:blur(8px);border-bottom:2px solid rgba(245,185,33,.35)}
+.hbar{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:7px 14px;flex-wrap:wrap}
+.hbtn{min-height:42px;padding:7px 14px;border-radius:999px;background:#26306a;color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+.hbtn.on{background:var(--red);box-shadow:0 0 0 2px var(--gold) inset}
+.hbtn:active{transform:scale(.97)}
+.hsp{flex:1}
+#modeLabel{font-size:13px;color:var(--gold2);font-weight:700;white-space:nowrap}
+
+/* 老師備課隱藏小鈕（極低調，不干擾學生視線） */
+.tTrigger{min-height:32px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);font-size:12px;font-weight:600;transition:opacity .2s,background .2s}
+.tTrigger:hover{background:rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+
+/* 老師備課彈窗 */
+.tModal{position:fixed;inset:0;z-index:200;background:rgba(10,14,34,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.tModal.on{display:flex}
+.tBox{background:#1b2350;color:#eef0ff;border:2px solid rgba(245,185,33,.5);border-radius:20px;max-width:680px;width:100%;max-height:82vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.tBoxHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;border-bottom:1px solid rgba(245,185,33,.25);padding-bottom:10px}
+.tBoxHead h3{margin:0;color:var(--gold2);font-size:19px}
+.tClose{min-width:38px;min-height:38px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800}
+.tBody{line-height:1.8;font-size:15px;color:#e8eaff}
+
+/* Main */
+main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen{display:none}.screen.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
+
+/* Home */
+.hero{position:relative;border-radius:24px;overflow:hidden;border:3px solid rgba(245,185,33,.6);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.hero img{width:100%;aspect-ratio:16/9;max-height:36vh;object-fit:cover}
+.heroTxt{position:absolute;inset:auto 0 0 0;padding:38px 20px 14px;background:linear-gradient(transparent,rgba(10,8,30,.9) 55%);text-align:center}
+.heroTxt h1{margin:0;font-size:clamp(26px,4.8vw,50px);letter-spacing:.04em;text-shadow:0 3px 14px #000}
+.heroTxt .en{font-size:clamp(18px,3.2vw,30px);color:var(--gold2);font-weight:800;margin-top:2px}
+.heroTxt p{margin:4px 0 0;color:#ffe9c4;font-size:clamp(13px,2vw,17px)}
+.modeRow{display:flex;gap:10px;justify-content:center;margin:14px 0 6px;flex-wrap:wrap}
+.modeBtn{min-height:50px;padding:8px 22px;border-radius:999px;font-size:18px;font-weight:800;background:#26306a;color:var(--mut);border:2px solid transparent}
+.modeBtn.on{background:linear-gradient(180deg,#e8263f,var(--red));color:#fff;border-color:var(--gold)}
+.comboRow{display:none;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.comboRow.on{display:flex}
+.comboBtn{min-height:48px;padding:8px 16px;border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;font-weight:800;border:3px solid var(--gold)}
+.comboBtn small{display:block;font-weight:600;color:#7a5a2e;font-size:12px}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.unit{background:var(--card);color:var(--ink);border-radius:var(--r);overflow:hidden;text-align:left;padding:0;border:3px solid transparent;transition:transform .15s,border-color .15s;width:100%;display:flex;flex-direction:column}
+.unit:hover{border-color:var(--gold);transform:translateY(-3px)}
+.unit img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.unit .ub{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}
+.unit .tag{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:2px 11px;font-size:13px}
+.unit h2{margin:6px 0 4px;font-size:clamp(18px,2.2vw,24px)}
+.unit p{margin:0;color:#6b4a2f;font-size:14px;line-height:1.5;flex:1}
+.unit .time{margin-top:8px;font-weight:800;color:var(--red);font-size:15px}
+.startRow{display:flex;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+
+/* Buttons */
+.bigBtn{min-height:56px;padding:12px 30px;border-radius:999px;font-size:clamp(18px,2.4vw,22px);font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#5b3200;box-shadow:0 8px 24px rgba(245,185,33,.35)}
+.bigBtn:active{transform:scale(.97)}
+.bigBtn:disabled{opacity:.4;cursor:not-allowed}
+.navRow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.navBtn{min-height:52px;padding:10px 24px;border-radius:999px;font-size:18px;font-weight:900;background:var(--red);color:#fff}
+.navBtn.alt{background:#26306a}
+.navBtn:disabled{opacity:.35;cursor:not-allowed}
+.playBtn{min-height:52px;padding:10px 22px;border-radius:999px;font-size:18px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#5b3200;display:inline-flex;align-items:center;gap:8px}
+.playBtn svg{width:22px;height:22px;flex-shrink:0;fill:currentColor}
+.playBtn.playing{outline:4px solid var(--red)}
+
+/* Stage */
+.stage{background:var(--card);color:var(--ink);border-radius:24px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.stage h2{margin:0 0 2px;font-size:clamp(21px,3.2vw,32px);text-align:center}
+.stage .sub{text-align:center;color:#7a5a2e;margin:0 0 10px;font-size:15px}
+.dots{display:flex;gap:7px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:#e5d3ac}
+.dot.on{background:var(--red);transform:scale(1.25)}
+.dot.done{background:var(--ok)}
+
+/* U1 Flashcards */
+.fc{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:22px;align-items:center;max-width:1000px;margin:0 auto}
+.fc img.pic{width:100%;max-height:46vh;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:20px;border:4px solid #f3dfae}
+.fc .word{font-size:clamp(36px,6vw,68px);font-weight:900;line-height:1.05;color:var(--red);word-break:break-word}
+.fc .zh{font-size:clamp(22px,3.6vw,34px);font-weight:800;margin-top:4px}
+.fc .act{margin-top:10px;font-size:17px;color:#7a5a2e;background:#fdf0d2;border-radius:12px;padding:8px 14px;display:inline-block}
+.fc .sent{margin-top:12px;font-size:clamp(18px,2.6vw,25px);font-weight:700}
+.fcBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.toggleRow{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.tgl{min-height:44px;padding:7px 16px;border-radius:999px;background:#efe3c8;color:#6b4a2f;font-weight:800;font-size:15px}
+.tgl.on{background:var(--red);color:#fff}
+
+/* Quiz */
+.quizTop{text-align:center}
+.quizTop .q{font-size:clamp(20px,3.2vw,30px);font-weight:900}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1020px;margin:14px auto 0}
+.opt{background:#fff;border:4px solid #f3dfae;border-radius:18px;padding:8px}
+.opt img{width:100%;aspect-ratio:1;max-height:30vh;object-fit:cover;border-radius:12px}
+.opt .cap{font-weight:800;font-size:17px;padding:6px 2px 2px;color:var(--ink)}
+.opt:disabled{cursor:not-allowed}
+.opt.locked img{filter:saturate(.55);opacity:.75}
+.opt.good{border-color:var(--ok);background:#e7f8ee}
+.opt.bad{border-color:var(--bad);background:#fdeceb;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{text-align:center;font-size:clamp(19px,3vw,26px);font-weight:900;min-height:34px;margin-top:10px}
+.feedback.ok{color:var(--ok)}.feedback.no{color:var(--bad)}
+.score{text-align:center;font-weight:800;color:#7a5a2e;font-size:16px}
+
+/* U2 Story — 一屏完整顯示不遮蔽 */
+.storyWrap{display:flex;flex-direction:column;align-items:center}
+.sceneTag{text-align:center;font-weight:900;color:var(--red);font-size:16px;margin-bottom:6px}
+.storyImg{width:auto;max-width:100%;height:auto;max-height:44vh;aspect-ratio:16/9;object-fit:cover;margin:0 auto;border-radius:20px;border:4px solid #f3dfae}
+.storyTxt{max-width:960px;margin:12px auto 0;text-align:center}
+.storyTxt .en{font-size:clamp(21px,3.2vw,34px);font-weight:900;line-height:1.3}
+.storyTxt .zh{font-size:clamp(16px,2.2vw,21px);color:#7a5a2e;margin-top:5px}
+
+/* U2 Phrases */
+.phrases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1020px;margin:0 auto}
+.phrase{background:#fff;border:3px solid #f3dfae;border-radius:16px;padding:14px;text-align:center}
+.phrase .en{font-size:clamp(19px,2.4vw,26px);font-weight:900;color:var(--red)}
+.phrase .zh{color:#7a5a2e;font-weight:700;margin:4px 0 10px;font-size:14px}
+.subGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:12px auto 0}
+.subCard{background:#fff;border:3px solid #f3dfae;border-radius:14px;padding:6px}
+.subCard img{width:100%;aspect-ratio:1;max-height:18vh;object-fit:cover;border-radius:9px}
+.subCard .cap{font-weight:800;padding:5px 2px 2px;font-size:15px;color:var(--ink)}
+.subCard.on{border-color:var(--red);background:#fff1f2}
+.bigSent{text-align:center;font-size:clamp(24px,4vw,40px);font-weight:900;margin:12px 0 2px}
+.bigSent b{color:var(--red)}
+
+/* U3 Match — 大螢幕與 iPad 左右各 2 欄，一屏看完全部 8 組 */
+.matchHead{display:flex;justify-content:center;gap:18px;align-items:center;font-weight:900;font-size:17px;margin-bottom:10px;flex-wrap:wrap}
+.matchWrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1120px;margin:0 auto;align-items:start}
+.matchCol{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.mWord{min-height:76px;border-radius:14px;background:#fff;border:3px solid #f3dfae;font-size:clamp(16px,2vw,21px);font-weight:900;color:var(--ink);padding:8px;display:flex;align-items:center;justify-content:center;text-align:center}
+.mWord.sel{border-color:var(--red);background:#fff1f2}
+.mWord.done,.mImg.done{border-color:var(--ok);background:#e7f8ee;opacity:.82}
+.mImg{background:#fff;border:3px solid #f3dfae;border-radius:14px;padding:5px}
+.mImg img{width:100%;height:76px;object-fit:cover;border-radius:9px}
+.mImg.sel{border-color:var(--red);background:#fff1f2}
+.mImg.bad,.mWord.bad{border-color:var(--bad);animation:shake .4s}
+
+/* U3 Red Envelopes */
+.envGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:920px;margin:0 auto}
+.env{aspect-ratio:4/4.2;max-height:21vh;width:100%;border-radius:16px;background:linear-gradient(165deg,#e8263f,#a30d26);border:3px solid var(--gold);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;box-shadow:0 8px 20px rgba(163,13,38,.35);transition:transform .15s}
+.env:hover{transform:translateY(-3px) rotate(-1deg)}
+.env .fu{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1;border:3px solid var(--gold2);border-radius:50%;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center}
+.env .num{font-weight:800;font-size:14px}
+.env.opened{background:#e9e2d2;border-color:#cbbd97;color:#8a7a55;box-shadow:none}
+.env.opened .fu{border-color:#cbbd97;font-size:clamp(22px,3.5vw,32px)}
+.envReveal{max-width:820px;margin:14px auto 0;text-align:center;background:#fff;border:3px solid var(--gold);border-radius:18px;padding:14px 18px;display:none}
+.envReveal.on{display:block}
+.envReveal .en{font-size:clamp(24px,4.2vw,40px);font-weight:900;color:var(--red)}
+.envReveal .zh{font-size:18px;color:#7a5a2e;font-weight:700;margin:4px 0 10px}
+
+/* U3 End */
+.endImg{width:auto;max-width:100%;max-height:36vh;margin:0 auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:4px solid var(--gold)}
+.chars{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chars figure{margin:0;text-align:center;width:96px}
+.chars img{width:96px;height:118px;object-fit:cover;border-radius:12px;border:3px solid #f3dfae;background:#fff}
+.chars figcaption{font-weight:800;font-size:13px;margin-top:4px;color:#6b4a2f}
+
+/* ========== 上課用大螢幕 (≥1280px) ========== */
+@media(min-width:1280px){
+ .hbtn{min-height:46px;font-size:17px;padding:8px 18px}
+ .stage{padding:20px 26px}
+ .storyImg{max-height:48vh}
+ .storyTxt .en{font-size:clamp(28px,2.8vw,42px)}
+ .storyTxt .zh{font-size:22px}
+ .mWord{min-height:84px;font-size:23px}
+ .mImg img{height:84px}
+}
+
+/* ========== iPad 平板 (761px ~ 1100px) ========== */
+@media(min-width:761px) and (max-width:1100px){
+ .units{gap:12px}
+ .fc{grid-template-columns:minmax(0,340px) 1fr;gap:18px}
+ .opts{grid-template-columns:repeat(2,1fr);max-width:680px}
+ .opt img{max-height:26vh}
+ .phrases{grid-template-columns:repeat(3,1fr);gap:10px}
+ .storyImg{max-height:42vh}
+ .matchWrap{gap:12px}
+ .mWord{min-height:70px;font-size:18px}
+ .mImg img{height:70px}
+}
+
+/* ========== Phone 手機 (≤760px) ========== */
+@media(max-width:760px){
+ .hbar{gap:5px;padding:6px 10px}
+ .hbtn{min-height:38px;padding:6px 10px;font-size:14px}
+ #modeLabel{display:none}
+ .hero img{min-height:220px;max-height:none;aspect-ratio:4/3}
+ .heroTxt{padding:32px 14px 14px}
+ .units{grid-template-columns:1fr;gap:12px}
+ .unit{display:grid;grid-template-columns:36% 1fr}
+ .unit img{height:100%;aspect-ratio:auto}
+ .stage{padding:14px 12px;border-radius:18px}
+ .fc{grid-template-columns:1fr;text-align:center;gap:14px}
+ .fc img.pic{max-width:280px;max-height:none}
+ .fc .act{display:block}
+ .fcBtns{justify-content:center}
+ .opts{grid-template-columns:repeat(2,1fr);gap:10px}
+ .opt img{max-height:none}
+ .storyImg{width:100%;max-height:none}
+ .phrases{grid-template-columns:1fr}
+ .subGrid{grid-template-columns:repeat(2,1fr)}
+ .subCard img{max-height:none}
+ .matchWrap{grid-template-columns:1fr 1fr;gap:10px}
+ .matchCol{grid-template-columns:1fr;gap:8px}
+ .mWord{min-height:54px;font-size:16px}
+ .mImg img{height:64px}
+ .envGrid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .env{max-height:none;aspect-ratio:3/3.6}
+ .endImg{width:100%;max-height:none}
+ .chars figure{width:76px}
+ .chars img{width:76px;height:94px}
+ .bigBtn,.navBtn,.playBtn{min-height:48px;padding:10px 18px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<button class="hbtn" id="navHome">🏠 選單</button>
+<button class="hbtn" data-unit="u1">U1 單字</button>
+<button class="hbtn" data-unit="u2">U2 故事</button>
+<button class="hbtn" data-unit="u3">U3 遊戲</button>
+<span class="hsp"></span>
+<span id="modeLabel"></span>
+<button class="hbtn" id="bgmBtn">♪ 音樂：關</button>
+<button class="tTrigger" id="teacherBtn" title="老師備課與上課流程">備課</button>
+</div></header>
+
+<div class="tModal" id="tModal" role="dialog" aria-modal="true" aria-labelledby="tModalTitle">
+ <div class="tBox">
+  <div class="tBoxHead">
+   <h3 id="tModalTitle">老師看｜上課流程</h3>
+   <button class="tClose" id="tClose" aria-label="關閉">✕</button>
+  </div>
+  <div class="tBody" id="tModalBody"></div>
+ </div>
+</div>
+
+<main>
+<section class="screen" id="scr-home">
+ <div class="hero"><img src="assets/img_main_visual.jpg" alt="小燈籠和朋友在老街過新年">
+  <div class="heroTxt"><h1>中國新年</h1><div class="en">Happy New Year!</div>
+  <p>跟小燈籠 Lulu 一起學單字、聽故事、玩遊戲（國小三到六年級）</p></div></div>
+ <div class="modeRow">
+  <button class="modeBtn on" id="modeFull">完整一堂 · 40 分鐘</button>
+  <button class="modeBtn" id="modeHalf">半堂 · 約 20 分鐘</button>
+ </div>
+ <div class="comboRow" id="comboRow">
+  <button class="comboBtn" data-combo="u1,u2">半堂 A：U1＋U2<small>單字＋故事祝福</small></button>
+  <button class="comboBtn" data-combo="u2,u3">半堂 B：U2＋U3<small>故事＋遊戲口說</small></button>
+  <button class="comboBtn" data-combo="u1,u3">半堂 C：U1＋U3<small>單字＋遊戲複習</small></button>
+ </div>
+ <div class="units">
+  <button class="unit" data-unit="u1"><img src="assets/img_unit_u1.jpg" alt="新年單字圖卡">
+   <div class="ub"><span class="tag">U1</span><h2>新年單字大發現</h2>
+   <p>8 個核心單字圖卡跟讀＋聽音搶答，高年級可加 4 個追加字。</p><div class="time" data-time="u1"></div></div></button>
+  <button class="unit" data-unit="u2"><img src="assets/img_unit_u2.jpg" alt="小燈籠看故事書">
+   <div class="ub"><span class="tag">U2</span><h2>小燈籠故事＋祝福</h2>
+   <p>《The Little Lantern》分幕故事、理解題與祝福句型跟讀替換。</p><div class="time" data-time="u2"></div></div></button>
+  <button class="unit" data-unit="u3"><img src="assets/img_unit_u3.jpg" alt="紅包牆遊戲">
+   <div class="ub"><span class="tag">U3</span><h2>遊戲口說挑戰</h2>
+   <p>年貨配對、紅包抽抽樂，抽到祝福語大聲唸出來。</p><div class="time" data-time="u3"></div></div></button>
+ </div>
+ <div class="startRow">
+  <button class="bigBtn" id="startAll">▶ 開始完整一堂（U1 → U2 → U3）</button>
+  <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>全班齊喊 Happy New Year!</button>
+ </div>
+</section>
+
+<section class="screen" id="scr-u1"><div class="stage">
+ <h2>U1 新年單字大發現</h2><p class="sub" id="u1Sub"></p>
+ <div id="u1Cards">
+  <div class="toggleRow">
+   <button class="tgl on" id="tglCore">核心 8 字</button>
+   <button class="tgl" id="tglExtra">＋追加 4 字（高年級）</button>
+  </div>
+  <div class="fc">
+   <img class="pic" id="fcImg" alt="">
+   <div><div class="word" id="fcWord"></div><div class="zh" id="fcZh"></div>
+    <div><span class="act" id="fcAct"></span></div>
+    <div class="sent" id="fcSent"></div>
+    <div class="fcBtns">
+     <button class="playBtn" id="fcPlayWord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>聽單字</button>
+     <button class="playBtn" id="fcPlaySent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>聽例句</button>
+    </div></div>
+  </div>
+  <div class="dots" id="fcDots"></div>
+  <div class="navRow">
+   <button class="navBtn alt" id="fcPrev">← 上一個</button>
+   <button class="navBtn" id="fcNext">下一個 →</button>
+   <button class="bigBtn" id="toQuiz">聽音搶答開始！</button>
+  </div>
+ </div>
+ <div id="u1Quiz" style="display:none">
+  <div class="quizTop"><div class="q" id="quizQ"></div>
+   <div style="margin-top:10px"><button class="playBtn" id="quizListen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>先聽發音</button></div>
+   <p class="sub" style="margin-top:6px">聽完才能選喔！Which one? Point!</p></div>
+  <div class="opts" id="quizOpts"></div>
+  <div class="feedback" id="quizFb"></div>
+  <div class="score" id="quizScore"></div>
+  <div class="navRow">
+   <button class="navBtn alt" id="quizBack">← 回圖卡</button>
+   <button class="navBtn" id="quizNext" disabled>下一題 →</button>
+  </div>
+ </div>
+ <div id="u1Done" style="display:none;text-align:center">
+  <div class="feedback ok" id="u1DoneTxt"></div>
+  <p class="sub">Good job! Now, a story. The Little Lantern.</p>
+  <div class="navRow"><button class="navBtn alt" id="quizAgain">再玩一次搶答</button>
+  <button class="bigBtn" data-finish="u1">完成 U1 →</button></div>
+ </div>
+</div></section>
+
+<section class="screen" id="scr-u2"><div class="stage">
+ <h2>U2 小燈籠故事＋祝福句型</h2><p class="sub" id="u2Sub"></p>
+ <div id="u2Story" class="storyWrap">
+  <div class="sceneTag" id="sceneTag"></div>
+  <img class="storyImg" id="sceneImg" alt="">
+  <div class="storyTxt"><div class="en" id="sceneEn"></div><div class="zh" id="sceneZh"></div></div>
+  <div class="dots" id="sceneDots"></div>
+  <div class="navRow">
+   <button class="navBtn alt" id="scenePrev">← 上一幕</button>
+   <button class="playBtn" id="scenePlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>聽故事</button>
+   <button class="navBtn" id="sceneNext">下一幕 →</button>
+  </div>
+ </div>
+ <div id="u2Quiz" style="display:none">
+  <div class="quizTop"><div class="q" id="u2qQ"></div><p class="sub" style="margin-top:6px">想一想，選出正確答案</p></div>
+  <div class="opts" id="u2qOpts" style="grid-template-columns:repeat(2,1fr);max-width:720px"></div>
+  <div class="feedback" id="u2qFb"></div>
+  <div class="navRow"><button class="navBtn" id="u2qNext" disabled>下一題 →</button></div>
+ </div>
+ <div id="u2Phrases" style="display:none">
+  <p class="sub">跟著唸，再換一個單字說說看。Your turn!</p>
+  <div class="phrases">
+   <div class="phrase"><div class="en">Happy New Year!</div><div class="zh">新年快樂！</div>
+    <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
+   <div class="phrase"><div class="en">I wish you good luck!</div><div class="zh">祝你好運！（高年級）</div>
+    <button class="playBtn" data-audio="aud_phrase_luck.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
+   <div class="phrase"><div class="en">I like ___.</div><div class="zh">我喜歡___。（高年級追加）</div>
+    <button class="playBtn" data-audio="aud_phrase_ilike.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
+  </div>
+  <div class="bigSent" id="subSent">I see a <b>lantern</b>.</div>
+  <p class="sub">點一張圖，換句話說；兩個人互相說給對方聽</p>
+  <div class="subGrid" id="subGrid"></div>
+  <div class="navRow" style="margin-top:16px">
+   <button class="playBtn" id="subPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>聽這一句</button>
+   <button class="bigBtn" data-finish="u2">完成 U2 →</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="screen" id="scr-u3"><div class="stage">
+ <h2>U3 新年遊戲＋口說挑戰</h2><p class="sub" id="u3Sub"></p>
+ <div id="u3Match">
+  <p class="sub">年貨配對：點一個英文單字，再點對應的圖片。Match the words. Ready? Go!</p>
+  <div class="matchHead"><span id="matchProg"></span><span id="matchTime">⏱ 0 秒</span>
+   <button class="tgl" id="matchRestart">重新開始</button></div>
+  <div class="matchWrap"><div class="matchCol" id="matchWords"></div><div class="matchCol" id="matchImgs"></div></div>
+  <div class="feedback" id="matchFb"></div>
+  <div class="navRow"><button class="bigBtn" id="toEnv" disabled>配對完成，抽紅包！</button></div>
+ </div>
+ <div id="u3Env" style="display:none">
+  <p class="sub">紅包抽抽樂：Pick a red envelope. Read it out loud! 抽到後大聲唸出來</p>
+  <div class="envGrid" id="envGrid"></div>
+  <div class="envReveal" id="envReveal"><div class="en" id="envEn"></div><div class="zh" id="envZh"></div>
+   <button class="playBtn" id="envPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>聽示範</button></div>
+  <div class="navRow" style="margin-top:16px">
+   <button class="navBtn alt" id="envReset">紅包重洗</button>
+   <button class="bigBtn" id="toEnd">煙火結尾 🎆</button>
+  </div>
+ </div>
+ <div id="u3End" style="display:none;text-align:center">
+  <img class="endImg" src="assets/img_fireworks_end.jpg" alt="朋友們一起看煙火">
+  <div class="bigSent">Happy New Year, everyone!</div>
+  <p class="sub">大家新年快樂！See you next time!</p>
+  <div class="chars" id="charRow"></div>
+  <div class="navRow">
+   <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>全班齊喊</button>
+   <button class="bigBtn" data-finish="u3">完成 U3 →</button>
+  </div>
+ </div>
+</div></section>
+</main>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var A="assets/";
+var WORDS=[
+ {id:"lantern",en:"lantern",zh:"燈籠",act:"動作：雙手比圓",sent:"I see a lantern."},
+ {id:"red_envelope",en:"red envelope",zh:"紅包",act:"動作：雙手遞出",sent:"I like the red envelope."},
+ {id:"firecracker",en:"firecracker",zh:"鞭炮",act:"動作：雙手捂耳",sent:"I see a firecracker."},
+ {id:"lion_dance",en:"lion dance",zh:"舞獅",act:"動作：雙手舞獅頭",sent:"I like the lion dance."},
+ {id:"dumpling",en:"dumpling",zh:"水餃",act:"動作：雙手比包餃子",sent:"I like dumplings."},
+ {id:"rice_cake",en:"rice cake",zh:"年糕",act:"動作：雙手比疊高",sent:"I like rice cakes."},
+ {id:"orange",en:"orange",zh:"橘子",act:"動作：雙手捧圓",sent:"I see an orange."},
+ {id:"fireworks",en:"fireworks",zh:"煙火",act:"動作：雙手向上綻放",sent:"I see fireworks."},
+ {id:"dragon_dance",en:"dragon dance",zh:"舞龍",act:"追加字：認識即可",sent:""},
+ {id:"spring_couplets",en:"spring couplets",zh:"春聯",act:"追加字：認識即可",sent:""},
+ {id:"candy",en:"candy",zh:"糖果",act:"追加字：認識即可",sent:""},
+ {id:"zodiac",en:"zodiac",zh:"生肖",act:"追加字：認識即可",sent:""}
+];
+var SCENES=[
+ {tag:"封面",img:"img_u2_cover.jpg",en:"The Little Lantern",zh:"小燈籠 Lulu 的故事開始了。Who is this? Where are her friends?",aud:"aud_u2_title.mp3"},
+ {tag:"第 1 幕",img:"img_u2_s1.jpg",en:"It is New Year's Eve. Lulu the lantern is alone. \"Where are my friends?\"",zh:"除夕夜，小燈籠 Lulu 一個人。「我的朋友在哪裡？」",aud:"aud_u2_s1.mp3"},
+ {tag:"第 2 幕",img:"img_u2_s2.jpg",en:"Lulu sees a lion dance. \"Happy New Year, Leo!\"",zh:"Lulu 看見舞獅。「Leo，新年快樂！」",aud:"aud_u2_s2.mp3"},
+ {tag:"第 3 幕",img:"img_u2_s3.jpg",en:"Lulu sees dumplings. \"Happy New Year, Grandma!\"",zh:"Lulu 看見水餃。「奶奶，新年快樂！」",aud:"aud_u2_s3.mp3"},
+ {tag:"第 4 幕",img:"img_u2_s4.jpg",en:"Lulu sees an orange. \"Happy New Year, Ollie!\"",zh:"Lulu 看見橘子。「Ollie，新年快樂！」",aud:"aud_u2_s4.mp3"},
+ {tag:"第 5 幕",img:"img_u2_s5.jpg",en:"Lulu sees a red envelope. \"I wish you good luck!\"",zh:"Lulu 看見紅包 Ruby。「祝你好運！」",aud:"aud_u2_s5.mp3"},
+ {tag:"第 6 幕",img:"img_u2_s6.jpg",en:"Look! Fireworks! \"Happy New Year, everyone!\"",zh:"看！煙火！「大家新年快樂！」",aud:"aud_u2_s6.mp3"}
+];
+var U2Q=[
+ {q:"Who does Lulu see first?",opts:[{t:"Leo the lion",img:"img_u1_lion_dance.jpg"},{t:"Ollie the orange",img:"img_u1_orange.jpg"}],ans:0},
+ {q:"What is in the sky at the end?",opts:[{t:"Fireworks",img:"img_u1_fireworks.jpg"},{t:"Rain",img:"img_u1_candy.jpg"}],ans:0},
+ {q:"What does Lulu say?",opts:[{t:"Good night!",img:"img_u2_s1.jpg"},{t:"Happy New Year!",img:"img_u2_s6.jpg"}],ans:1}
+];
+var SUBS=[
+ {id:"lantern",en:"lantern",art:"a",aud:"aud_phrase_isee_lantern.mp3"},
+ {id:"dumpling",en:"dumpling",art:"a",aud:"aud_phrase_isee_dumpling.mp3"},
+ {id:"orange",en:"orange",art:"an",aud:"aud_phrase_isee_orange.mp3"},
+ {id:"red_envelope",en:"red envelope",art:"a",aud:"aud_phrase_isee_red_envelope.mp3"}
+];
+var ENVS=[
+ {en:"Happy New Year!",zh:"新年快樂！",aud:"aud_phrase_happy.mp3"},
+ {en:"Good luck!",zh:"好運到！",aud:"aud_phrase_luck.mp3"},
+ {en:"I see a lantern.",zh:"我看到一個燈籠。",aud:"aud_phrase_isee_lantern.mp3"},
+ {en:"I like dumplings.",zh:"我喜歡水餃。",aud:"aud_u1_sentence_dumpling.mp3"},
+ {en:"I wish you good luck!",zh:"祝你好運！",aud:"aud_phrase_luck.mp3"},
+ {en:"I see fireworks.",zh:"我看到煙火。",aud:"aud_u1_sentence_fireworks.mp3"},
+ {en:"I like the lion dance.",zh:"我喜歡舞獅。",aud:"aud_u1_sentence_lion_dance.mp3"},
+ {en:"I see an orange.",zh:"我看到一顆橘子。",aud:"aud_phrase_isee_orange.mp3"}
+];
+var CHARS=[["char_lulu.jpg","Lulu 小燈籠"],["char_leo.jpg","Leo 舞獅"],["char_grandma.jpg","水餃奶奶"],["char_ollie.jpg","Ollie 橘子"],["char_ruby.jpg","Ruby 紅包"]];
+var mode="full",queue=[],curScreen="home";
+var teacherNotes={home:"",u1:"",u2:"",u3:""};
+var voice=new Audio(),sfx=new Audio(),bgm=new Audio(A+"bgm_new_year_loop.mp3");
+var voiceDelayTimer=null;
+bgm.loop=true;bgm.volume=.32;
+function stopVoice(){
+ clearTimeout(voiceDelayTimer);voiceDelayTimer=null;
+ voice.pause();
+ document.querySelectorAll(".playBtn.playing").forEach(function(b){b.classList.remove("playing")});
+}
+function play(file,btn){
+ stopVoice();
+ voice.src=A+file;voice.currentTime=0;
+ if(btn)btn.classList.add("playing");
+ voice.onended=function(){if(btn)btn.classList.remove("playing")};
+ var p=voice.play();if(p)p.catch(function(){if(btn)btn.classList.remove("playing")});
+}
+function playSfx(f){sfx.pause();sfx.src=A+f;sfx.currentTime=0;var p=sfx.play();if(p)p.catch(function(){});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+document.querySelectorAll("[data-audio]").forEach(function(b){b.addEventListener("click",function(){play(b.dataset.audio,b);});});
+$("bgmBtn").addEventListener("click",function(){
+ var btn=this;
+ if(bgm.paused){
+  var p=bgm.play();
+  if(p){p.then(function(){btn.textContent="♪ 音樂：開";}).catch(function(){btn.textContent="♪ 音樂：關";});}
+  else{btn.textContent="♪ 音樂：開";}
+ }else{bgm.pause();btn.textContent="♪ 音樂：關";}
+});
+
+/* 老師備課彈窗控制 */
+var tTitles={home:"老師看｜上課流程與拆解方式",u1:"老師看｜U1 流程",u2:"老師看｜U2 流程",u3:"老師看｜U3 流程"};
+$("teacherBtn").addEventListener("click",function(){
+ $("tModalTitle").textContent=tTitles[curScreen]||"老師看｜上課流程";
+ $("tModalBody").innerHTML=teacherNotes[curScreen]||"";
+ $("tModal").classList.add("on");
+});
+$("tClose").addEventListener("click",function(){$("tModal").classList.remove("on");});
+$("tModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
+
+function show(name){
+ curScreen=name;
+ stopVoice();
+ clearInterval(matchTimer);matchTimer=null;
+ $("tModal").classList.remove("on");
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id==="scr-"+name);});
+ document.querySelectorAll(".hbtn[data-unit]").forEach(function(b){b.classList.toggle("on",b.dataset.unit===name);});
+ window.scrollTo(0,0);
+}
+function setMode(m){mode=m;
+ $("modeFull").classList.toggle("on",m==="full");$("modeHalf").classList.toggle("on",m==="half");
+ $("comboRow").classList.toggle("on",m==="half");
+ $("startAll").style.display=m==="full"?"":"none";
+ $("modeLabel").textContent=m==="full"?"完整一堂 40 分鐘":"半堂精簡約 20 分鐘";
+ var t={u1:m==="full"?"約 12 分鐘":"精簡約 10 分鐘",u2:m==="full"?"約 16 分鐘":"精簡約 10 分鐘",u3:m==="full"?"約 12 分鐘":"精簡約 10 分鐘"};
+ document.querySelectorAll("[data-time]").forEach(function(e){e.textContent="⏱ "+t[e.dataset.time];});
+ $("u1Sub").textContent=m==="full"?"圖卡跟讀 8 字＋聽音搶答 8 題（約 12 分鐘）":"精簡版：圖卡跟讀＋聽音搶答 6 題（約 10 分鐘）";
+ $("u2Sub").textContent=m==="full"?"故事 6 幕＋理解題＋祝福句型（約 16 分鐘）":"精簡版：故事 4 幕＋祝福跟讀（約 10 分鐘）";
+ $("u3Sub").textContent=m==="full"?"年貨配對 8 組＋紅包抽抽樂 8 個（約 12 分鐘）":"精簡版：配對 6 組＋紅包 6 個（約 10 分鐘）";
+ teacherNotes.home="完整一堂 40 分鐘：U1 單字 12 分 → U2 故事＋祝福 16 分 → U3 遊戲口說 12 分。<br>半堂約 20 分鐘：切換「半堂」後選 A／B／C 組合，內容自動精簡（搶答 6 題、故事 4 幕跳過理解題、配對與紅包各 6 個）。<br>每個單元都能單獨點進去上，U2、U3 內建發音提示，沒上過 U1 也跟得上。中年級跳過追加 4 字與 I wish you good luck!；高年級全做加造句。<br>投影上課：全班跟讀＋搶答；學生有平板時可各自操作搶答與配對。網路異常時改用紙本圖卡、故事列印版與祝福卡學習單。";
+ teacherNotes.u1="暖身：指主視覺問 What do you see? 齊喊 Happy New Year!（1 分）→ 圖卡逐張聽發音、跟讀加動作（"+(m==="full"?"6":"5")+" 分）→ 聽音搶答 "+(m==="full"?"8":"6")+" 題，先播音檔才能作答，答錯可重試（4 分）→ 快速複誦 8 字，預告小燈籠故事（1 分）。高年級打開「追加 4 字」並聽例句 I like ___.";
+ teacherNotes.u2="看封面預測 Who is this?（2 分）→ 分幕播放音檔、跟讀關鍵句"+(m==="full"?"（7 分）→ 理解題 3 題（2 分）":"精簡版只播第 1、2、4、6 幕、跳過理解題")+"→ 祝福句型跟讀、I see a ___ 替換、兩人互說（4 分）→ 全班齊唸結尾祝福（1 分）。中年級只跟讀；高年級加 I wish you good luck! 與理解題口頭回答。";
+ teacherNotes.u3="說明規則、齊喊祝福語（1 分）→ 年貨配對限時挑戰，配對成功會播單字音檔（"+(m==="full"?"5":"4")+" 分）→ 紅包抽抽樂，抽到唸出、分組互說（4 分）→ 煙火結尾齊唸 Happy New Year!（2 分）。純趣味不計分也可以。";
+}
+$("modeFull").addEventListener("click",function(){setMode("full");});
+$("modeHalf").addEventListener("click",function(){setMode("half");});
+function openUnit(u){show(u);if(u==="u1")resetU1();if(u==="u2")resetU2();if(u==="u3")resetU3();}
+document.querySelectorAll("[data-unit]").forEach(function(b){b.addEventListener("click",function(){queue=[];openUnit(b.dataset.unit);});});
+document.querySelectorAll("[data-combo]").forEach(function(b){b.addEventListener("click",function(){
+ queue=b.dataset.combo.split(",");openUnit(queue.shift());});});
+$("startAll").addEventListener("click",function(){queue=["u1","u2","u3"];openUnit(queue.shift());});
+$("navHome").addEventListener("click",function(){queue=[];show("home");});
+document.querySelectorAll("[data-finish]").forEach(function(b){b.addEventListener("click",function(){
+ if(queue.length)openUnit(queue.shift());else show("home");});});
+var fcList=WORDS.slice(0,8),fcIdx=0;
+function renderFc(){var w=fcList[fcIdx];
+ $("fcImg").src=A+"img_u1_"+w.id+".jpg";$("fcImg").alt=w.en+" "+w.zh;
+ $("fcWord").textContent=w.en;$("fcZh").textContent=w.zh;$("fcAct").textContent=w.act;
+ $("fcSent").textContent=w.sent?("例句："+w.sent):"";
+ $("fcPlaySent").style.display=w.sent?"":"none";
+ $("fcPrev").disabled=fcIdx===0;$("fcNext").disabled=fcIdx===fcList.length-1;
+ $("fcDots").innerHTML=fcList.map(function(_,i){return '<span class="dot'+(i===fcIdx?" on":i<fcIdx?" done":"")+'"></span>';}).join("");}
+function setExtra(on){stopVoice();fcList=on?WORDS.slice():WORDS.slice(0,8);
+ if(fcIdx>=fcList.length)fcIdx=fcList.length-1;
+ $("tglCore").classList.toggle("on",!on);$("tglExtra").classList.toggle("on",on);renderFc();}
+$("tglCore").addEventListener("click",function(){setExtra(false);});
+$("tglExtra").addEventListener("click",function(){setExtra(true);});
+$("fcPrev").addEventListener("click",function(){if(fcIdx>0){stopVoice();fcIdx--;renderFc();}});
+$("fcNext").addEventListener("click",function(){if(fcIdx<fcList.length-1){stopVoice();fcIdx++;renderFc();}});
+$("fcPlayWord").addEventListener("click",function(){play("aud_u1_"+fcList[fcIdx].id+".mp3",this);});
+$("fcPlaySent").addEventListener("click",function(){play("aud_u1_sentence_"+fcList[fcIdx].id+".mp3",this);});
+var quiz=[],qIdx=0,qScore=0,qListened=false,qDone=false;
+var DISTRACT={lantern:["fireworks","firecracker","red_envelope"],lion_dance:["dragon_dance","fireworks","lantern"],
+ dumpling:["rice_cake","orange","candy"],orange:["candy","dumpling","lantern"]};
+function toTop(){window.scrollTo(0,0);}
+function startQuiz(){stopVoice();toTop();var n=mode==="full"?8:6;
+ quiz=shuffle(WORDS.slice(0,8)).slice(0,n);qIdx=0;qScore=0;
+ $("u1Cards").style.display="none";$("u1Done").style.display="none";$("u1Quiz").style.display="";
+ renderQ();}
+function renderQ(){var w=quiz[qIdx];qListened=false;qDone=false;
+ $("quizQ").textContent="第 "+(qIdx+1)+" / "+quiz.length+" 題：聽一聽，是哪一張圖？";
+ $("quizFb").textContent="";$("quizFb").className="feedback";
+ $("quizScore").textContent="答對 "+qScore+" 題";
+ $("quizNext").disabled=true;
+ $("quizNext").textContent=qIdx===quiz.length-1?"看結果 →":"下一題 →";
+ var pool=DISTRACT[w.id]?DISTRACT[w.id].map(function(id){return WORDS.filter(function(x){return x.id===id;})[0];})
+   :shuffle(WORDS.slice(0,8).filter(function(x){return x.id!==w.id;})).slice(0,3);
+ var opts=shuffle([w].concat(pool));
+ $("quizOpts").innerHTML="";
+ opts.forEach(function(o){var b=document.createElement("button");b.className="opt locked";b.disabled=true;
+  b.innerHTML='<img src="'+A+"img_u1_"+o.id+'.jpg" alt="'+o.en+'"><div class="cap">'+o.en+"</div>";
+  b.addEventListener("click",function(){
+   if(qDone)return;
+   if(o.id===w.id){qDone=true;qScore++;b.classList.add("good");playSfx("sfx_correct.mp3");
+    $("quizFb").textContent="✓ 答對了！"+w.en+"（"+w.zh+"）";$("quizFb").className="feedback ok";
+    $("quizScore").textContent="答對 "+qScore+" 題";$("quizNext").disabled=false;
+    document.querySelectorAll("#quizOpts .opt").forEach(function(x){x.disabled=true;});
+    play("aud_u1_"+w.id+".mp3");}
+   else{b.classList.add("bad");b.disabled=true;playSfx("sfx_wrong.mp3");
+    $("quizFb").textContent="✗ 再想一想，再聽一次！";$("quizFb").className="feedback no";}
+  });
+  $("quizOpts").appendChild(b);});}
+$("quizListen").addEventListener("click",function(){play("aud_u1_"+quiz[qIdx].id+".mp3",this);
+ if(!qListened){qListened=true;document.querySelectorAll("#quizOpts .opt").forEach(function(x){
+  x.disabled=false;x.classList.remove("locked");});}});
+$("quizNext").addEventListener("click",function(){
+ stopVoice();
+ if(qIdx<quiz.length-1){qIdx++;renderQ();}
+ else{$("u1Quiz").style.display="none";$("u1Done").style.display="";
+  $("u1DoneTxt").textContent="🎉 聽音搶答完成！答對 "+qScore+" / "+quiz.length+" 題";
+  playSfx("sfx_fireworks.mp3");}});
+$("quizBack").addEventListener("click",function(){stopVoice();toTop();$("u1Quiz").style.display="none";$("u1Cards").style.display="";});
+$("toQuiz").addEventListener("click",startQuiz);
+$("quizAgain").addEventListener("click",startQuiz);
+function resetU1(){$("u1Cards").style.display="";$("u1Quiz").style.display="none";$("u1Done").style.display="none";
+ fcIdx=0;setExtra(false);}
+var sceneList=[],sIdx=0;
+function renderScene(){var s=sceneList[sIdx];
+ $("sceneTag").textContent=s.tag+"（"+(sIdx+1)+" / "+sceneList.length+"）";
+ $("sceneImg").src=A+s.img;$("sceneImg").alt=s.en;
+ $("sceneEn").textContent=s.en;$("sceneZh").textContent=s.zh;
+ $("scenePrev").disabled=sIdx===0;
+ $("sceneNext").textContent=sIdx===sceneList.length-1?(mode==="full"?"理解題 →":"祝福句型 →"):"下一幕 →";
+ $("sceneDots").innerHTML=sceneList.map(function(_,i){return '<span class="dot'+(i===sIdx?" on":i<sIdx?" done":"")+'"></span>';}).join("");}
+$("scenePrev").addEventListener("click",function(){if(sIdx>0){stopVoice();sIdx--;renderScene();}});
+$("scenePlay").addEventListener("click",function(){play(sceneList[sIdx].aud,this);});
+$("sceneNext").addEventListener("click",function(){
+ stopVoice();
+ if(sIdx<sceneList.length-1){sIdx++;renderScene();}
+ else if(mode==="full"){startU2Q();}
+ else{showPhrases();}});
+var u2qi=0;
+function startU2Q(){stopVoice();toTop();u2qi=0;$("u2Story").style.display="none";$("u2Quiz").style.display="";renderU2Q();}
+function renderU2Q(){var q=U2Q[u2qi];
+ $("u2qQ").textContent="理解題 "+(u2qi+1)+" / "+U2Q.length+"："+q.q;
+ $("u2qFb").textContent="";$("u2qFb").className="feedback";$("u2qNext").disabled=true;
+ $("u2qNext").textContent=u2qi===U2Q.length-1?"祝福句型 →":"下一題 →";
+ $("u2qOpts").innerHTML="";
+ q.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";
+  b.innerHTML='<img src="'+A+o.img+'" alt="'+o.t+'"><div class="cap">'+o.t+"</div>";
+  b.addEventListener("click",function(){
+   if(i===q.ans){b.classList.add("good");playSfx("sfx_correct.mp3");
+    $("u2qFb").textContent="✓ 答對了！";$("u2qFb").className="feedback ok";$("u2qNext").disabled=false;
+    document.querySelectorAll("#u2qOpts .opt").forEach(function(x){x.disabled=true;});}
+   else{b.classList.add("bad");b.disabled=true;playSfx("sfx_wrong.mp3");
+    $("u2qFb").textContent="✗ 再想一想！";$("u2qFb").className="feedback no";}});
+  $("u2qOpts").appendChild(b);});}
+$("u2qNext").addEventListener("click",function(){
+ stopVoice();
+ if(u2qi<U2Q.length-1){u2qi++;renderU2Q();}else showPhrases();});
+var subCur=SUBS[0];
+function showPhrases(){stopVoice();toTop();$("u2Story").style.display="none";$("u2Quiz").style.display="none";$("u2Phrases").style.display="";}
+function renderSubs(){$("subGrid").innerHTML="";
+ SUBS.forEach(function(s){var w=WORDS.filter(function(x){return x.id===s.id;})[0];
+  var b=document.createElement("button");b.className="subCard"+(s===subCur?" on":"");
+  b.innerHTML='<img src="'+A+"img_u1_"+s.id+'.jpg" alt="'+s.en+'"><div class="cap">'+s.en+" "+w.zh+"</div>";
+  b.addEventListener("click",function(){subCur=s;renderSubs();play(s.aud);});
+  $("subGrid").appendChild(b);});
+ $("subSent").innerHTML="I see "+subCur.art+" <b>"+subCur.en+"</b>.";}
+$("subPlay").addEventListener("click",function(){play(subCur.aud,this);});
+function resetU2(){sceneList=mode==="full"?SCENES:[SCENES[0],SCENES[1],SCENES[2],SCENES[4],SCENES[6]];
+ sIdx=0;$("u2Story").style.display="";$("u2Quiz").style.display="none";$("u2Phrases").style.display="none";
+ renderScene();renderSubs();}
+var matchPairs=[],selWord=null,selImg=null,matched=0,matchTimer=null,matchSec=0;
+function startMatch(){var n=mode==="full"?8:6;
+ matchPairs=shuffle(WORDS.slice(0,8)).slice(0,n);
+ selWord=null;selImg=null;matched=0;matchSec=0;
+ clearInterval(matchTimer);
+ matchTimer=setInterval(function(){matchSec++;$("matchTime").textContent="⏱ "+matchSec+" 秒";},1000);
+ $("matchTime").textContent="⏱ 0 秒";$("matchFb").textContent="";$("toEnv").disabled=true;
+ var words=shuffle(matchPairs),imgs=shuffle(matchPairs);
+ $("matchWords").innerHTML="";$("matchImgs").innerHTML="";
+ words.forEach(function(w){var b=document.createElement("button");b.className="mWord";b.textContent=w.en;b.dataset.id=w.id;
+  b.addEventListener("click",function(){pickWord(b);});$("matchWords").appendChild(b);});
+ imgs.forEach(function(w){var b=document.createElement("button");b.className="mImg";b.dataset.id=w.id;b.setAttribute("aria-label",w.zh);
+  b.innerHTML='<img src="'+A+"img_u1_"+w.id+'.jpg" alt="'+w.zh+'">';
+  b.addEventListener("click",function(){pickImg(b);});$("matchImgs").appendChild(b);});
+ updMatchProg();}
+function updMatchProg(){$("matchProg").textContent="配對 "+matched+" / "+matchPairs.length;}
+function pickWord(b){if(b.classList.contains("done"))return;
+ document.querySelectorAll(".mWord.sel").forEach(function(x){x.classList.remove("sel");});
+ selWord=b;b.classList.add("sel");checkMatch();}
+function pickImg(b){if(b.classList.contains("done"))return;
+ document.querySelectorAll(".mImg.sel").forEach(function(x){x.classList.remove("sel");});
+ selImg=b;b.classList.add("sel");checkMatch();}
+function checkMatch(){if(!selWord||!selImg)return;
+ var w=selWord,im=selImg;
+ if(w.dataset.id===im.dataset.id){w.classList.remove("sel");im.classList.remove("sel");
+  w.classList.add("done");im.classList.add("done");w.disabled=true;im.disabled=true;
+  matched++;updMatchProg();playSfx("sfx_correct.mp3");play("aud_u1_"+w.dataset.id+".mp3");
+  $("matchFb").textContent="✓ 配對成功！";$("matchFb").className="feedback ok";
+  if(matched===matchPairs.length){clearInterval(matchTimer);matchTimer=null;$("toEnv").disabled=false;
+   $("matchFb").textContent="🎉 全部配對完成！用了 "+matchSec+" 秒";playSfx("sfx_fireworks.mp3");}}
+ else{w.classList.add("bad");im.classList.add("bad");playSfx("sfx_wrong.mp3");
+  $("matchFb").textContent="✗ 不是這一組，再試試！";$("matchFb").className="feedback no";
+  setTimeout(function(){
+   w.classList.remove("bad");im.classList.remove("bad");
+   if(selWord!==w)w.classList.remove("sel");
+   if(selImg!==im)im.classList.remove("sel");
+  },500);}
+ selWord=null;selImg=null;}
+$("matchRestart").addEventListener("click",startMatch);
+$("toEnv").addEventListener("click",function(){stopVoice();clearInterval(matchTimer);matchTimer=null;toTop();$("u3Match").style.display="none";$("u3Env").style.display="";});
+var envList=[],envCur=null;
+function startEnv(){stopVoice();var n=mode==="full"?8:6;envList=shuffle(ENVS).slice(0,n);envCur=null;
+ $("envReveal").classList.remove("on");$("envGrid").innerHTML="";
+ envList.forEach(function(e,i){var b=document.createElement("button");b.className="env";
+  b.innerHTML='<span class="fu">福</span><span class="num">紅包 '+(i+1)+"</span>";
+  b.addEventListener("click",function(){
+   if(b.classList.contains("opened"))return;
+   b.classList.add("opened");b.innerHTML='<span class="fu">開</span><span class="num">已抽過</span>';
+   envCur=e;playSfx("sfx_envelope_open.mp3");
+   $("envEn").textContent=e.en;$("envZh").textContent=e.zh+"　大聲唸出來！";
+   $("envReveal").classList.add("on");
+   clearTimeout(voiceDelayTimer);
+   voiceDelayTimer=setTimeout(function(){play(e.aud);},450);});
+  $("envGrid").appendChild(b);});}
+$("envPlay").addEventListener("click",function(){if(envCur)play(envCur.aud,this);});
+$("envReset").addEventListener("click",startEnv);
+$("toEnd").addEventListener("click",function(){stopVoice();toTop();
+ $("u3Env").style.display="none";$("u3End").style.display="";
+ playSfx("sfx_fireworks.mp3");
+ clearTimeout(voiceDelayTimer);
+ voiceDelayTimer=setTimeout(function(){play("aud_phrase_happy.mp3");},700);});
+function resetU3(){$("u3Match").style.display="";$("u3Env").style.display="none";$("u3End").style.display="none";
+ startMatch();startEnv();}
+$("charRow").innerHTML=CHARS.map(function(c){
+ return '<figure><img src="'+A+c[0]+'" alt="'+c[1]+'"><figcaption>'+c[1]+"</figcaption></figure>";}).join("");
+setMode("full");show("home");
+</script>
+</body>
+</html>
