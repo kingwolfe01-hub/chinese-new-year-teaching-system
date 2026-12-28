@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>中國新年三單元活動</title>
+<title>農曆新年 Happy Lunar New Year!</title>
 <style>
 :root{color-scheme:dark;--bg:#141b3d;--card:#fff8ec;--ink:#2b1a12;--red:#c8102e;--gold:#f5b921;--gold2:#ffd968;--mut:#c9cdea;--ok:#1f9d55;--bad:#d92d20;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -74,6 +74,14 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 .navBtn.alt{background:#26306a}
 .navBtn:disabled{opacity:.35;cursor:not-allowed}
 .playBtn{min-height:52px;padding:10px 22px;border-radius:999px;font-size:18px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#5b3200;display:inline-flex;align-items:center;gap:8px}
+a.playBtn{text-decoration:none}
+/* 教學資源下載選單 */
+.dlMenu{position:relative;display:inline-block}
+.dlMenu summary{list-style:none;cursor:pointer}
+.dlMenu summary::-webkit-details-marker{display:none}
+.dlList{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);z-index:60;display:flex;flex-direction:column;gap:8px;min-width:260px;padding:12px;background:#1b2350;border:2px solid rgba(245,185,33,.6);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.dlList a{display:block;padding:11px 16px;border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;text-align:left;white-space:nowrap}
+.dlList a:hover,.dlList a:focus{background:var(--gold2)}
 .playBtn svg{width:22px;height:22px;flex-shrink:0;fill:currentColor}
 .playBtn.playing{outline:4px solid var(--red)}
 
@@ -88,7 +96,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 
 /* U1 Flashcards */
 .fc{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:22px;align-items:center;max-width:1000px;margin:0 auto}
-.fc img.pic{width:100%;max-height:46vh;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:20px;border:4px solid #f3dfae}
+.fc img.pic{width:100%;max-height:46vh;aspect-ratio:1;object-fit:contain;background:#fff;margin:0 auto;border-radius:20px;border:4px solid #f3dfae}
 .fc .word{font-size:clamp(36px,6vw,68px);font-weight:900;line-height:1.05;color:var(--red);word-break:break-word}
 .fc .zh{font-size:clamp(22px,3.6vw,34px);font-weight:800;margin-top:4px}
 .fc .act{margin-top:10px;font-size:17px;color:#7a5a2e;background:#fdf0d2;border-radius:12px;padding:8px 14px;display:inline-block}
@@ -103,7 +111,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 .quizTop .q{font-size:clamp(20px,3.2vw,30px);font-weight:900}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1020px;margin:14px auto 0}
 .opt{background:#fff;border:4px solid #f3dfae;border-radius:18px;padding:8px}
-.opt img{width:100%;aspect-ratio:1;max-height:30vh;object-fit:cover;border-radius:12px}
+.opt img{width:100%;aspect-ratio:1;max-height:30vh;object-fit:contain;background:#fff;border-radius:12px}
 .opt .cap{font-weight:800;font-size:17px;padding:6px 2px 2px;color:var(--ink)}
 .opt:disabled{cursor:not-allowed}
 .opt.locked img{filter:saturate(.55);opacity:.75}
@@ -129,7 +137,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 .phrase .zh{color:#7a5a2e;font-weight:700;margin:4px 0 10px;font-size:14px}
 .subGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:12px auto 0}
 .subCard{background:#fff;border:3px solid #f3dfae;border-radius:14px;padding:6px}
-.subCard img{width:100%;aspect-ratio:1;max-height:18vh;object-fit:cover;border-radius:9px}
+.subCard img{width:100%;aspect-ratio:1;max-height:18vh;object-fit:contain;background:#fff;border-radius:9px}
 .subCard .cap{font-weight:800;padding:5px 2px 2px;font-size:15px;color:var(--ink)}
 .subCard.on{border-color:var(--red);background:#fff1f2}
 .bigSent{text-align:center;font-size:clamp(24px,4vw,40px);font-weight:900;margin:12px 0 2px}
@@ -143,7 +151,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 .mWord.sel{border-color:var(--red);background:#fff1f2}
 .mWord.done,.mImg.done{border-color:var(--ok);background:#e7f8ee;opacity:.82}
 .mImg{background:#fff;border:3px solid #f3dfae;border-radius:14px;padding:5px}
-.mImg img{width:100%;height:76px;object-fit:cover;border-radius:9px}
+.mImg img{width:100%;height:76px;object-fit:contain;background:#fff;border-radius:9px}
 .mImg.sel{border-color:var(--red);background:#fff1f2}
 .mImg.bad,.mWord.bad{border-color:var(--bad);animation:shake .4s}
 
@@ -227,10 +235,10 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 </head>
 <body>
 <header><div class="hbar">
-<button class="hbtn" id="navHome">🏠 選單</button>
-<button class="hbtn" data-unit="u1">U1 單字</button>
-<button class="hbtn" data-unit="u2">U2 故事</button>
-<button class="hbtn" data-unit="u3">U3 遊戲</button>
+<button class="hbtn" id="navHome">🏠 首頁</button>
+<button class="hbtn" data-unit="u1">新年單字大發現</button>
+<button class="hbtn" data-unit="u2">小燈籠故事＋祝福</button>
+<button class="hbtn" data-unit="u3">遊戲口說挑戰</button>
 <span class="hsp"></span>
 <span id="modeLabel"></span>
 <button class="hbtn" id="bgmBtn">♪ 音樂：關</button>
@@ -250,36 +258,44 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 <main>
 <section class="screen" id="scr-home">
  <div class="hero"><img src="assets/img_main_visual.jpg" alt="小燈籠和朋友在老街過新年">
-  <div class="heroTxt"><h1>中國新年</h1><div class="en">Happy New Year!</div>
+  <div class="heroTxt"><h1>農曆新年</h1><div class="en">Happy Lunar New Year!</div>
   <p>跟小燈籠 Lulu 一起學單字、聽故事、玩遊戲（國小三到六年級）</p></div></div>
  <div class="modeRow">
   <button class="modeBtn on" id="modeFull">完整一堂 · 40 分鐘</button>
   <button class="modeBtn" id="modeHalf">半堂 · 約 20 分鐘</button>
  </div>
  <div class="comboRow" id="comboRow">
-  <button class="comboBtn" data-combo="u1,u2">半堂 A：U1＋U2<small>單字＋故事祝福</small></button>
-  <button class="comboBtn" data-combo="u2,u3">半堂 B：U2＋U3<small>故事＋遊戲口說</small></button>
-  <button class="comboBtn" data-combo="u1,u3">半堂 C：U1＋U3<small>單字＋遊戲複習</small></button>
+  <button class="comboBtn" data-combo="u1,u2">半堂 A：單字＋故事<small>單字＋故事祝福</small></button>
+  <button class="comboBtn" data-combo="u2,u3">半堂 B：故事＋遊戲<small>故事＋遊戲口說</small></button>
+  <button class="comboBtn" data-combo="u1,u3">半堂 C：單字＋遊戲<small>單字＋遊戲複習</small></button>
  </div>
  <div class="units">
   <button class="unit" data-unit="u1"><img src="assets/img_unit_u1.jpg" alt="新年單字圖卡">
-   <div class="ub"><span class="tag">U1</span><h2>新年單字大發現</h2>
+   <div class="ub"><h2>新年單字大發現</h2>
    <p>8 個核心單字圖卡跟讀＋聽音搶答，高年級可加 4 個追加字。</p><div class="time" data-time="u1"></div></div></button>
   <button class="unit" data-unit="u2"><img src="assets/img_unit_u2.jpg" alt="小燈籠看故事書">
-   <div class="ub"><span class="tag">U2</span><h2>小燈籠故事＋祝福</h2>
+   <div class="ub"><h2>小燈籠故事＋祝福</h2>
    <p>《The Little Lantern》分幕故事、理解題與祝福句型跟讀替換。</p><div class="time" data-time="u2"></div></div></button>
   <button class="unit" data-unit="u3"><img src="assets/img_unit_u3.jpg" alt="紅包牆遊戲">
-   <div class="ub"><span class="tag">U3</span><h2>遊戲口說挑戰</h2>
+   <div class="ub"><h2>遊戲口說挑戰</h2>
    <p>年貨配對、紅包抽抽樂，抽到祝福語大聲唸出來。</p><div class="time" data-time="u3"></div></div></button>
  </div>
  <div class="startRow">
-  <button class="bigBtn" id="startAll">▶ 開始完整一堂（U1 → U2 → U3）</button>
-  <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>全班齊喊 Happy New Year!</button>
+  <button class="bigBtn" id="startAll">▶ 開始完整一堂（單字 → 故事 → 遊戲）</button>
+  <details class="dlMenu">
+   <summary class="playBtn" aria-label="下載教學資源">⬇ 下載教學資源</summary>
+   <div class="dlList">
+    <a href="assets/paper_flashcards_a5.pdf" download>⬇ 單字圖卡（A5 PDF）</a>
+    <a href="assets/paper_story_print_a4_landscape.pdf" download>⬇ 故事列印（A4 橫式 PDF）</a>
+    <a href="assets/paper_blessing_worksheet_a4.pdf" download>⬇ 祝福卡學習單（A4 PDF）</a>
+   </div>
+  </details>
+  <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>全班齊喊 Happy Lunar New Year!</button>
  </div>
 </section>
 
 <section class="screen" id="scr-u1"><div class="stage">
- <h2>U1 新年單字大發現</h2><p class="sub" id="u1Sub"></p>
+ <h2>新年單字大發現</h2><p class="sub" id="u1Sub"></p>
  <div id="u1Cards">
   <div class="toggleRow">
    <button class="tgl on" id="tglCore">核心 8 字</button>
@@ -318,12 +334,12 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
   <div class="feedback ok" id="u1DoneTxt"></div>
   <p class="sub">Good job! Now, a story. The Little Lantern.</p>
   <div class="navRow"><button class="navBtn alt" id="quizAgain">再玩一次搶答</button>
-  <button class="bigBtn" data-finish="u1">完成 U1 →</button></div>
+  <button class="bigBtn" data-finish="u1">完成單字，前往故事 →</button></div>
  </div>
 </div></section>
 
 <section class="screen" id="scr-u2"><div class="stage">
- <h2>U2 小燈籠故事＋祝福句型</h2><p class="sub" id="u2Sub"></p>
+ <h2>小燈籠故事＋祝福句型</h2><p class="sub" id="u2Sub"></p>
  <div id="u2Story" class="storyWrap">
   <div class="sceneTag" id="sceneTag"></div>
   <img class="storyImg" id="sceneImg" alt="">
@@ -344,11 +360,11 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
  <div id="u2Phrases" style="display:none">
   <p class="sub">跟著唸，再換一個單字說說看。Your turn!</p>
   <div class="phrases">
-   <div class="phrase"><div class="en">Happy New Year!</div><div class="zh">新年快樂！</div>
+   <div class="phrase"><div class="en">Happy Lunar New Year!</div><div class="zh">新年快樂！</div>
     <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
    <div class="phrase"><div class="en">I wish you good luck!</div><div class="zh">祝你好運！（高年級）</div>
     <button class="playBtn" data-audio="aud_phrase_luck.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
-   <div class="phrase"><div class="en">I like ___.</div><div class="zh">我喜歡___。（高年級追加）</div>
+   <div class="phrase"><div class="en">I like ___.</div><div class="zh">我喜歡___。</div>
     <button class="playBtn" data-audio="aud_phrase_ilike.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
   </div>
   <div class="bigSent" id="subSent">I see a <b>lantern</b>.</div>
@@ -356,13 +372,13 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
   <div class="subGrid" id="subGrid"></div>
   <div class="navRow" style="margin-top:16px">
    <button class="playBtn" id="subPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>聽這一句</button>
-   <button class="bigBtn" data-finish="u2">完成 U2 →</button>
+   <button class="bigBtn" data-finish="u2">完成故事，前往遊戲口說挑戰 →</button>
   </div>
  </div>
 </div></section>
 
 <section class="screen" id="scr-u3"><div class="stage">
- <h2>U3 新年遊戲＋口說挑戰</h2><p class="sub" id="u3Sub"></p>
+ <h2>新年遊戲＋口說挑戰</h2><p class="sub" id="u3Sub"></p>
  <div id="u3Match">
   <p class="sub">年貨配對：點一個英文單字，再點對應的圖片。Match the words. Ready? Go!</p>
   <div class="matchHead"><span id="matchProg"></span><span id="matchTime">⏱ 0 秒</span>
@@ -378,17 +394,17 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
    <button class="playBtn" id="envPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>聽示範</button></div>
   <div class="navRow" style="margin-top:16px">
    <button class="navBtn alt" id="envReset">紅包重洗</button>
-   <button class="bigBtn" id="toEnd">煙火結尾 🎆</button>
+   <button class="bigBtn" id="toEnd">煙火結尾 ★</button>
   </div>
  </div>
  <div id="u3End" style="display:none;text-align:center">
   <img class="endImg" src="assets/img_fireworks_end.jpg" alt="朋友們一起看煙火">
-  <div class="bigSent">Happy New Year, everyone!</div>
+  <div class="bigSent">Happy Lunar New Year, everyone!</div>
   <p class="sub">大家新年快樂！See you next time!</p>
   <div class="chars" id="charRow"></div>
   <div class="navRow">
    <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>全班齊喊</button>
-   <button class="bigBtn" data-finish="u3">完成 U3 →</button>
+   <button class="bigBtn" data-finish="u3">完成遊戲，回首頁 →</button>
   </div>
  </div>
 </div></section>
@@ -397,14 +413,15 @@ main{max-width:1360px;margin:0 auto;padding:14px 14px calc(28px + max(env(safe-a
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var A="assets/";
+/* 單字清單：核心8字＋追加4字（dragon dance/spring couplets/candy/zodiac），無重複 */
 var WORDS=[
  {id:"lantern",en:"lantern",zh:"燈籠",act:"動作：雙手比圓",sent:"I see a lantern."},
  {id:"red_envelope",en:"red envelope",zh:"紅包",act:"動作：雙手遞出",sent:"I like the red envelope."},
- {id:"firecracker",en:"firecracker",zh:"鞭炮",act:"動作：雙手捂耳",sent:"I see a firecracker."},
+ {id:"firecracker",en:"firecrackers",zh:"鞭炮",act:"動作：雙手捂耳",sent:"I see firecrackers."},
  {id:"lion_dance",en:"lion dance",zh:"舞獅",act:"動作：雙手舞獅頭",sent:"I like the lion dance."},
- {id:"dumpling",en:"dumpling",zh:"水餃",act:"動作：雙手比包餃子",sent:"I like dumplings."},
- {id:"rice_cake",en:"rice cake",zh:"年糕",act:"動作：雙手比疊高",sent:"I like rice cakes."},
- {id:"orange",en:"orange",zh:"橘子",act:"動作：雙手捧圓",sent:"I see an orange."},
+ {id:"dumpling",en:"dumplings",zh:"水餃",act:"動作：雙手比包餃子",sent:"I like dumplings."},
+ {id:"rice_cake",en:"rice cake",zh:"年糕",act:"動作：雙手比疊高",sent:"I like rice cake."},
+ {id:"orange",en:"oranges",zh:"橘子",act:"動作：雙手捧圓",sent:"I see three oranges."},
  {id:"fireworks",en:"fireworks",zh:"煙火",act:"動作：雙手向上綻放",sent:"I see fireworks."},
  {id:"dragon_dance",en:"dragon dance",zh:"舞龍",act:"追加字：認識即可",sent:""},
  {id:"spring_couplets",en:"spring couplets",zh:"春聯",act:"追加字：認識即可",sent:""},
@@ -414,39 +431,39 @@ var WORDS=[
 var SCENES=[
  {tag:"封面",img:"img_u2_cover.jpg",en:"The Little Lantern",zh:"小燈籠 Lulu 的故事開始了。Who is this? Where are her friends?",aud:"aud_u2_title.mp3"},
  {tag:"第 1 幕",img:"img_u2_s1.jpg",en:"It is New Year's Eve. Lulu the lantern is alone. \"Where are my friends?\"",zh:"除夕夜，小燈籠 Lulu 一個人。「我的朋友在哪裡？」",aud:"aud_u2_s1.mp3"},
- {tag:"第 2 幕",img:"img_u2_s2.jpg",en:"Lulu sees a lion dance. \"Happy New Year, Leo!\"",zh:"Lulu 看見舞獅。「Leo，新年快樂！」",aud:"aud_u2_s2.mp3"},
- {tag:"第 3 幕",img:"img_u2_s3.jpg",en:"Lulu sees dumplings. \"Happy New Year, Grandma!\"",zh:"Lulu 看見水餃。「奶奶，新年快樂！」",aud:"aud_u2_s3.mp3"},
- {tag:"第 4 幕",img:"img_u2_s4.jpg",en:"Lulu sees an orange. \"Happy New Year, Ollie!\"",zh:"Lulu 看見橘子。「Ollie，新年快樂！」",aud:"aud_u2_s4.mp3"},
- {tag:"第 5 幕",img:"img_u2_s5.jpg",en:"Lulu sees a red envelope. \"I wish you good luck!\"",zh:"Lulu 看見紅包 Ruby。「祝你好運！」",aud:"aud_u2_s5.mp3"},
- {tag:"第 6 幕",img:"img_u2_s6.jpg",en:"Look! Fireworks! \"Happy New Year, everyone!\"",zh:"看！煙火！「大家新年快樂！」",aud:"aud_u2_s6.mp3"}
+ {tag:"第 2 幕",img:"img_u2_s2.jpg",en:"Lulu sees a lion dance. \"Happy Lunar New Year, Leo!\"",zh:"Lulu 看見舞獅。「Leo，新年快樂！」",aud:"aud_u2_s2.mp3"},
+ {tag:"第 3 幕",img:"img_u2_s3.jpg",en:"Lulu eats dumplings. \"Happy Lunar New Year, Grandma!\"",zh:"Lulu 吃水餃。「奶奶，農曆新年快樂！」",aud:"aud_u2_s3.mp3"},
+ {tag:"第 4 幕",img:"img_u2_s4.jpg",en:"Lulu sees an orange. \"Happy Lunar New Year, Ollie!\"",zh:"Lulu 看見橘子。「Ollie，新年快樂！」",aud:"aud_u2_s4.mp3"},
+ {tag:"第 5 幕",img:"img_u2_s5.jpg",en:"Lulu sees a red envelope. \"I wish you good luck, Ruby!\"",zh:"Lulu 看見紅包 Ruby。「祝你好運！」",aud:"aud_u2_s5.mp3"},
+ {tag:"第 6 幕",img:"img_u2_s6.jpg",en:"Look! Fireworks! \"Happy Lunar New Year, everyone!\"",zh:"看！煙火！「大家新年快樂！」",aud:"aud_u2_s6.mp3"}
 ];
 var U2Q=[
- {q:"Who does Lulu see first?",opts:[{t:"Leo the lion",img:"img_u1_lion_dance.jpg"},{t:"Ollie the orange",img:"img_u1_orange.jpg"}],ans:0},
- {q:"What is in the sky at the end?",opts:[{t:"Fireworks",img:"img_u1_fireworks.jpg"},{t:"Rain",img:"img_u1_candy.jpg"}],ans:0},
- {q:"What does Lulu say?",opts:[{t:"Good night!",img:"img_u2_s1.jpg"},{t:"Happy New Year!",img:"img_u2_s6.jpg"}],ans:1}
+ {q:"Who does Lulu see first?",opts:[{t:"Leo (lion dance)",img:"char_leo.jpg"},{t:"Ollie (orange)",img:"char_ollie.jpg"}],ans:0},
+ {q:"What is in the sky at the end?",opts:[{t:"Fireworks",img:"img_u1_fireworks.jpg"},{t:"Rain",img:"img_rain.jpg"}],ans:0},
+ {q:"What does Lulu say?",opts:[{t:"Good night!",img:"img_good_night.jpg"},{t:"Happy Lunar New Year!",img:"img_u2_s6.jpg"}],ans:1}
 ];
 var SUBS=[
  {id:"lantern",en:"lantern",art:"a",aud:"aud_phrase_isee_lantern.mp3"},
- {id:"dumpling",en:"dumpling",art:"a",aud:"aud_phrase_isee_dumpling.mp3"},
- {id:"orange",en:"orange",art:"an",aud:"aud_phrase_isee_orange.mp3"},
+ {id:"dumpling",en:"dumplings",art:"",aud:"aud_phrase_isee_dumpling.mp3"},
+ {id:"orange",en:"three oranges",art:"",aud:"aud_phrase_isee_orange.mp3"},
  {id:"red_envelope",en:"red envelope",art:"a",aud:"aud_phrase_isee_red_envelope.mp3"}
 ];
 var ENVS=[
- {en:"Happy New Year!",zh:"新年快樂！",aud:"aud_phrase_happy.mp3"},
+ {en:"Happy Lunar New Year!",zh:"新年快樂！",aud:"aud_phrase_happy.mp3"},
  {en:"Good luck!",zh:"好運到！",aud:"aud_phrase_luck.mp3"},
  {en:"I see a lantern.",zh:"我看到一個燈籠。",aud:"aud_phrase_isee_lantern.mp3"},
  {en:"I like dumplings.",zh:"我喜歡水餃。",aud:"aud_u1_sentence_dumpling.mp3"},
  {en:"I wish you good luck!",zh:"祝你好運！",aud:"aud_phrase_luck.mp3"},
  {en:"I see fireworks.",zh:"我看到煙火。",aud:"aud_u1_sentence_fireworks.mp3"},
  {en:"I like the lion dance.",zh:"我喜歡舞獅。",aud:"aud_u1_sentence_lion_dance.mp3"},
- {en:"I see an orange.",zh:"我看到一顆橘子。",aud:"aud_phrase_isee_orange.mp3"}
+ {en:"I see three oranges.",zh:"我看到三顆橘子。",aud:"aud_phrase_isee_orange.mp3"}
 ];
 var CHARS=[["char_lulu.jpg","Lulu 小燈籠"],["char_leo.jpg","Leo 舞獅"],["char_grandma.jpg","水餃奶奶"],["char_ollie.jpg","Ollie 橘子"],["char_ruby.jpg","Ruby 紅包"]];
 var mode="full",queue=[],curScreen="home";
 var teacherNotes={home:"",u1:"",u2:"",u3:""};
 var voice=new Audio(),sfx=new Audio(),bgm=new Audio(A+"bgm_new_year_loop.mp3");
 var voiceDelayTimer=null;
-bgm.loop=true;bgm.volume=.32;
+bgm.loop=true;bgm.volume=.5;bgm.preload="auto";bgm.load();
 function stopVoice(){
  clearTimeout(voiceDelayTimer);voiceDelayTimer=null;
  voice.pause();
@@ -462,17 +479,16 @@ function play(file,btn){
 function playSfx(f){sfx.pause();sfx.src=A+f;sfx.currentTime=0;var p=sfx.play();if(p)p.catch(function(){});}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 document.querySelectorAll("[data-audio]").forEach(function(b){b.addEventListener("click",function(){play(b.dataset.audio,b);});});
+bgm.addEventListener("playing",function(){$("bgmBtn").textContent="♪ 音樂：開";});
+bgm.addEventListener("pause",function(){$("bgmBtn").textContent="♪ 音樂：關";});
+bgm.addEventListener("error",function(){$("bgmBtn").textContent="♪ 音樂：無法播放";});
 $("bgmBtn").addEventListener("click",function(){
- var btn=this;
- if(bgm.paused){
-  var p=bgm.play();
-  if(p){p.then(function(){btn.textContent="♪ 音樂：開";}).catch(function(){btn.textContent="♪ 音樂：關";});}
-  else{btn.textContent="♪ 音樂：開";}
- }else{bgm.pause();btn.textContent="♪ 音樂：關";}
+ if(bgm.paused){var p=bgm.play();if(p)p.catch(function(){$("bgmBtn").textContent="♪ 音樂：關";});}
+ else bgm.pause();
 });
 
 /* 老師備課彈窗控制 */
-var tTitles={home:"老師看｜上課流程與拆解方式",u1:"老師看｜U1 流程",u2:"老師看｜U2 流程",u3:"老師看｜U3 流程"};
+var tTitles={home:"老師看｜上課流程與拆解方式",u1:"老師看｜單字流程",u2:"老師看｜故事流程",u3:"老師看｜遊戲流程"};
 $("teacherBtn").addEventListener("click",function(){
  $("tModalTitle").textContent=tTitles[curScreen]||"老師看｜上課流程";
  $("tModalBody").innerHTML=teacherNotes[curScreen]||"";
@@ -500,10 +516,10 @@ function setMode(m){mode=m;
  $("u1Sub").textContent=m==="full"?"圖卡跟讀 8 字＋聽音搶答 8 題（約 12 分鐘）":"精簡版：圖卡跟讀＋聽音搶答 6 題（約 10 分鐘）";
  $("u2Sub").textContent=m==="full"?"故事 6 幕＋理解題＋祝福句型（約 16 分鐘）":"精簡版：故事 4 幕＋祝福跟讀（約 10 分鐘）";
  $("u3Sub").textContent=m==="full"?"年貨配對 8 組＋紅包抽抽樂 8 個（約 12 分鐘）":"精簡版：配對 6 組＋紅包 6 個（約 10 分鐘）";
- teacherNotes.home="完整一堂 40 分鐘：U1 單字 12 分 → U2 故事＋祝福 16 分 → U3 遊戲口說 12 分。<br>半堂約 20 分鐘：切換「半堂」後選 A／B／C 組合，內容自動精簡（搶答 6 題、故事 4 幕跳過理解題、配對與紅包各 6 個）。<br>每個單元都能單獨點進去上，U2、U3 內建發音提示，沒上過 U1 也跟得上。中年級跳過追加 4 字與 I wish you good luck!；高年級全做加造句。<br>投影上課：全班跟讀＋搶答；學生有平板時可各自操作搶答與配對。網路異常時改用紙本圖卡、故事列印版與祝福卡學習單。";
- teacherNotes.u1="暖身：指主視覺問 What do you see? 齊喊 Happy New Year!（1 分）→ 圖卡逐張聽發音、跟讀加動作（"+(m==="full"?"6":"5")+" 分）→ 聽音搶答 "+(m==="full"?"8":"6")+" 題，先播音檔才能作答，答錯可重試（4 分）→ 快速複誦 8 字，預告小燈籠故事（1 分）。高年級打開「追加 4 字」並聽例句 I like ___.";
+ teacherNotes.home="完整一堂 40 分鐘：單字 12 分 → 故事＋祝福 16 分 → 遊戲口說 12 分。<br>半堂約 20 分鐘：切換「半堂」後選 A／B／C 組合，內容自動精簡（搶答 6 題、故事 4 幕跳過理解題、配對與紅包各 6 個）。<br>每個部分都能單獨點進去上，故事、遊戲內建發音提示，沒上過單字也跟得上。中年級跳過追加 4 字與 I wish you good luck!；高年級全做加造句。<br>投影上課：全班跟讀＋搶答；學生有平板時可各自操作搶答與配對。網路異常時改用紙本圖卡、故事列印版與祝福卡學習單。";
+ teacherNotes.u1="暖身：指主視覺問 What do you see? 齊喊 Happy Lunar New Year!（1 分）→ 圖卡逐張聽發音、跟讀加動作（"+(m==="full"?"6":"5")+" 分）→ 聽音搶答 "+(m==="full"?"8":"6")+" 題，先播音檔才能作答，答錯可重試（4 分）→ 快速複誦 8 字，預告小燈籠故事（1 分）。高年級打開「追加 4 字」並聽例句 I like ___.";
  teacherNotes.u2="看封面預測 Who is this?（2 分）→ 分幕播放音檔、跟讀關鍵句"+(m==="full"?"（7 分）→ 理解題 3 題（2 分）":"精簡版只播第 1、2、4、6 幕、跳過理解題")+"→ 祝福句型跟讀、I see a ___ 替換、兩人互說（4 分）→ 全班齊唸結尾祝福（1 分）。中年級只跟讀；高年級加 I wish you good luck! 與理解題口頭回答。";
- teacherNotes.u3="說明規則、齊喊祝福語（1 分）→ 年貨配對限時挑戰，配對成功會播單字音檔（"+(m==="full"?"5":"4")+" 分）→ 紅包抽抽樂，抽到唸出、分組互說（4 分）→ 煙火結尾齊唸 Happy New Year!（2 分）。純趣味不計分也可以。";
+ teacherNotes.u3="說明規則、齊喊祝福語（1 分）→ 年貨配對限時挑戰，配對成功會播單字音檔（"+(m==="full"?"5":"4")+" 分）→ 紅包抽抽樂，抽到唸出、分組互說（4 分）→ 煙火結尾齊唸 Happy Lunar New Year!（2 分）。純趣味不計分也可以。";
 }
 $("modeFull").addEventListener("click",function(){setMode("full");});
 $("modeHalf").addEventListener("click",function(){setMode("half");});
@@ -514,7 +530,10 @@ document.querySelectorAll("[data-combo]").forEach(function(b){b.addEventListener
 $("startAll").addEventListener("click",function(){queue=["u1","u2","u3"];openUnit(queue.shift());});
 $("navHome").addEventListener("click",function(){queue=[];show("home");});
 document.querySelectorAll("[data-finish]").forEach(function(b){b.addEventListener("click",function(){
- if(queue.length)openUnit(queue.shift());else show("home");});});
+ if(queue.length)openUnit(queue.shift());
+ else if(b.dataset.finish==="u1")openUnit("u2");
+ else if(b.dataset.finish==="u2")openUnit("u3");
+ else show("home");});});
 var fcList=WORDS.slice(0,8),fcIdx=0;
 function renderFc(){var w=fcList[fcIdx];
  $("fcImg").src=A+"img_u1_"+w.id+".jpg";$("fcImg").alt=w.en+" "+w.zh;
@@ -523,8 +542,7 @@ function renderFc(){var w=fcList[fcIdx];
  $("fcPlaySent").style.display=w.sent?"":"none";
  $("fcPrev").disabled=fcIdx===0;$("fcNext").disabled=fcIdx===fcList.length-1;
  $("fcDots").innerHTML=fcList.map(function(_,i){return '<span class="dot'+(i===fcIdx?" on":i<fcIdx?" done":"")+'"></span>';}).join("");}
-function setExtra(on){stopVoice();fcList=on?WORDS.slice():WORDS.slice(0,8);
- if(fcIdx>=fcList.length)fcIdx=fcList.length-1;
+function setExtra(on){stopVoice();fcList=on?WORDS.slice():WORDS.slice(0,8);fcIdx=0;
  $("tglCore").classList.toggle("on",!on);$("tglExtra").classList.toggle("on",on);renderFc();}
 $("tglCore").addEventListener("click",function(){setExtra(false);});
 $("tglExtra").addEventListener("click",function(){setExtra(true);});
@@ -600,7 +618,7 @@ function renderU2Q(){var q=U2Q[u2qi];
  $("u2qNext").textContent=u2qi===U2Q.length-1?"祝福句型 →":"下一題 →";
  $("u2qOpts").innerHTML="";
  q.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";
-  b.innerHTML='<img src="'+A+o.img+'" alt="'+o.t+'"><div class="cap">'+o.t+"</div>";
+  b.innerHTML=(o.img?'<img src="'+A+o.img+'" alt="'+o.t+'">':'<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900">'+o.t+'</div>')+'<div class="cap">'+o.t+"</div>";
   b.addEventListener("click",function(){
    if(i===q.ans){b.classList.add("good");playSfx("sfx_correct.mp3");
     $("u2qFb").textContent="✓ 答對了！";$("u2qFb").className="feedback ok";$("u2qNext").disabled=false;
@@ -619,7 +637,7 @@ function renderSubs(){$("subGrid").innerHTML="";
   b.innerHTML='<img src="'+A+"img_u1_"+s.id+'.jpg" alt="'+s.en+'"><div class="cap">'+s.en+" "+w.zh+"</div>";
   b.addEventListener("click",function(){subCur=s;renderSubs();play(s.aud);});
   $("subGrid").appendChild(b);});
- $("subSent").innerHTML="I see "+subCur.art+" <b>"+subCur.en+"</b>.";}
+ $("subSent").innerHTML="I see "+(subCur.art?subCur.art+" ":"")+"<b>"+subCur.en+"</b>.";}
 $("subPlay").addEventListener("click",function(){play(subCur.aud,this);});
 function resetU2(){sceneList=mode==="full"?SCENES:[SCENES[0],SCENES[1],SCENES[2],SCENES[4],SCENES[6]];
  sIdx=0;$("u2Story").style.display="";$("u2Quiz").style.display="none";$("u2Phrases").style.display="none";
@@ -689,6 +707,12 @@ function resetU3(){$("u3Match").style.display="";$("u3Env").style.display="none"
  startMatch();startEnv();}
 $("charRow").innerHTML=CHARS.map(function(c){
  return '<figure><img src="'+A+c[0]+'" alt="'+c[1]+'"><figcaption>'+c[1]+"</figcaption></figure>";}).join("");
+/* 圖片預載：避免切換時文字先變、圖片後到 */
+(function(){var imgs=["img_main_visual.jpg","img_unit_u1.jpg","img_unit_u2.jpg","img_unit_u3.jpg","img_fireworks_end.jpg","img_rain.jpg","img_good_night.jpg","char_leo.jpg","char_ollie.jpg","img_u1_fireworks.jpg","img_u2_s6.jpg"];
+ WORDS.forEach(function(w){imgs.push("img_u1_"+w.id+".jpg");});
+ SCENES.forEach(function(s){imgs.push(s.img);});
+ CHARS.forEach(function(c){imgs.push(c[0]);});
+ imgs.forEach(function(f){var im=new Image();im.src=A+f;});})();
 setMode("full");show("home");
 </script>
 </body>
