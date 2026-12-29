@@ -242,6 +242,7 @@ a.playBtn{text-decoration:none}
 <span class="hsp"></span>
 <span id="modeLabel"></span>
 <button class="hbtn" id="bgmBtn">♪ 音樂：關</button>
+<button class="hbtn" id="fsBtn" title="投影全螢幕，再按一次退出">⛶ 全螢幕</button>
 <button class="tTrigger" id="teacherBtn" title="老師備課與上課流程">備課</button>
 </div></header>
 
@@ -285,7 +286,7 @@ a.playBtn{text-decoration:none}
   <details class="dlMenu">
    <summary class="playBtn" aria-label="下載教學資源">⬇ 下載教學資源</summary>
    <div class="dlList">
-    <a href="assets/paper_flashcards_a5.pdf" download>⬇ 單字圖卡（A5 PDF）</a>
+    <a href="assets/paper_flashcards_a4.pdf" download>⬇ 單字圖卡（A4 PDF）</a>
     <a href="assets/paper_story_print_a4_landscape.pdf" download>⬇ 故事列印（A4 橫式 PDF）</a>
     <a href="assets/paper_blessing_worksheet_a4.pdf" download>⬇ 祝福卡學習單（A4 PDF）</a>
    </div>
@@ -364,7 +365,7 @@ a.playBtn{text-decoration:none}
     <button class="playBtn" data-audio="aud_phrase_happy.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
    <div class="phrase"><div class="en">I wish you good luck!</div><div class="zh">祝你好運！（高年級）</div>
     <button class="playBtn" data-audio="aud_phrase_luck.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
-   <div class="phrase"><div class="en">I like ___.</div><div class="zh">我喜歡___。</div>
+   <div class="phrase"><div class="en">I like <u>dumplings</u>.</div><div class="zh">我喜歡水餃。</div>
     <button class="playBtn" data-audio="aud_phrase_ilike.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>跟讀</button></div>
   </div>
   <div class="bigSent" id="subSent">I see a <b>lantern</b>.</div>
@@ -430,7 +431,7 @@ var WORDS=[
 ];
 var SCENES=[
  {tag:"封面",img:"img_u2_cover.jpg",en:"The Little Lantern",zh:"小燈籠 Lulu 的故事開始了。Who is this? Where are her friends?",aud:"aud_u2_title.mp3"},
- {tag:"第 1 幕",img:"img_u2_s1.jpg",en:"It is New Year's Eve. Lulu the lantern is alone. \"Where are my friends?\"",zh:"除夕夜，小燈籠 Lulu 一個人。「我的朋友在哪裡？」",aud:"aud_u2_s1.mp3"},
+ {tag:"第 1 幕",img:"img_u2_s1.jpg",en:"It is Lunar New Year's Eve. Lulu the lantern is alone. \"Where are my friends?\"",zh:"農曆除夕夜，小燈籠 Lulu 一個人。「我的朋友在哪裡？」",aud:"aud_u2_s1.mp3"},
  {tag:"第 2 幕",img:"img_u2_s2.jpg",en:"Lulu sees a lion dance. \"Happy Lunar New Year, Leo!\"",zh:"Lulu 看見舞獅。「Leo，新年快樂！」",aud:"aud_u2_s2.mp3"},
  {tag:"第 3 幕",img:"img_u2_s3.jpg",en:"Lulu eats dumplings. \"Happy Lunar New Year, Grandma!\"",zh:"Lulu 吃水餃。「奶奶，農曆新年快樂！」",aud:"aud_u2_s3.mp3"},
  {tag:"第 4 幕",img:"img_u2_s4.jpg",en:"Lulu sees an orange. \"Happy Lunar New Year, Ollie!\"",zh:"Lulu 看見橘子。「Ollie，新年快樂！」",aud:"aud_u2_s4.mp3"},
@@ -439,7 +440,7 @@ var SCENES=[
 ];
 var U2Q=[
  {q:"Who does Lulu see first?",opts:[{t:"Leo (lion dance)",img:"char_leo.jpg"},{t:"Ollie (orange)",img:"char_ollie.jpg"}],ans:0},
- {q:"What is in the sky at the end?",opts:[{t:"Fireworks",img:"img_u1_fireworks.jpg"},{t:"Rain",img:"img_rain.jpg"}],ans:0},
+ {q:"What is in the sky at the end?",opts:[{t:"fireworks",img:"img_u1_fireworks.jpg"},{t:"rain",img:"img_rain.jpg"}],ans:0},
  {q:"What does Lulu say?",opts:[{t:"Good night!",img:"img_good_night.jpg"},{t:"Happy Lunar New Year!",img:"img_u2_s6.jpg"}],ans:1}
 ];
 var SUBS=[
@@ -450,7 +451,7 @@ var SUBS=[
 ];
 var ENVS=[
  {en:"Happy Lunar New Year!",zh:"新年快樂！",aud:"aud_phrase_happy.mp3"},
- {en:"Good luck!",zh:"好運到！",aud:"aud_phrase_luck.mp3"},
+ {en:"Good luck!",zh:"好運到！",aud:"aud_phrase_good_luck.mp3"},
  {en:"I see a lantern.",zh:"我看到一個燈籠。",aud:"aud_phrase_isee_lantern.mp3"},
  {en:"I like dumplings.",zh:"我喜歡水餃。",aud:"aud_u1_sentence_dumpling.mp3"},
  {en:"I wish you good luck!",zh:"祝你好運！",aud:"aud_phrase_luck.mp3"},
@@ -487,6 +488,14 @@ $("bgmBtn").addEventListener("click",function(){
  else bgm.pause();
 });
 
+/* 全螢幕切換（投影用，再按一次或 Esc 退出） */
+function syncFsBtn(){$("fsBtn").textContent=document.fullscreenElement?"⛶ 退出全螢幕":"⛶ 全螢幕";}
+$("fsBtn").addEventListener("click",function(){
+ if(document.fullscreenElement){var q=document.exitFullscreen();if(q)q.catch(function(){});}
+ else{var p=document.documentElement.requestFullscreen();if(p)p.catch(function(){$("fsBtn").textContent="⛶ 全螢幕";});}
+});
+document.addEventListener("fullscreenchange",syncFsBtn);
+
 /* 老師備課彈窗控制 */
 var tTitles={home:"老師看｜上課流程與拆解方式",u1:"老師看｜單字流程",u2:"老師看｜故事流程",u3:"老師看｜遊戲流程"};
 $("teacherBtn").addEventListener("click",function(){
@@ -517,7 +526,7 @@ function setMode(m){mode=m;
  $("u2Sub").textContent=m==="full"?"故事 6 幕＋理解題＋祝福句型（約 16 分鐘）":"精簡版：故事 4 幕＋祝福跟讀（約 10 分鐘）";
  $("u3Sub").textContent=m==="full"?"年貨配對 8 組＋紅包抽抽樂 8 個（約 12 分鐘）":"精簡版：配對 6 組＋紅包 6 個（約 10 分鐘）";
  teacherNotes.home="完整一堂 40 分鐘：單字 12 分 → 故事＋祝福 16 分 → 遊戲口說 12 分。<br>半堂約 20 分鐘：切換「半堂」後選 A／B／C 組合，內容自動精簡（搶答 6 題、故事 4 幕跳過理解題、配對與紅包各 6 個）。<br>每個部分都能單獨點進去上，故事、遊戲內建發音提示，沒上過單字也跟得上。中年級跳過追加 4 字與 I wish you good luck!；高年級全做加造句。<br>投影上課：全班跟讀＋搶答；學生有平板時可各自操作搶答與配對。網路異常時改用紙本圖卡、故事列印版與祝福卡學習單。";
- teacherNotes.u1="暖身：指主視覺問 What do you see? 齊喊 Happy Lunar New Year!（1 分）→ 圖卡逐張聽發音、跟讀加動作（"+(m==="full"?"6":"5")+" 分）→ 聽音搶答 "+(m==="full"?"8":"6")+" 題，先播音檔才能作答，答錯可重試（4 分）→ 快速複誦 8 字，預告小燈籠故事（1 分）。高年級打開「追加 4 字」並聽例句 I like ___.";
+ teacherNotes.u1="暖身：指主視覺問 What do you see? 齊喊 Happy Lunar New Year!（1 分）→ 圖卡逐張聽發音、跟讀加動作（"+(m==="full"?"6":"5")+" 分）→ 聽音搶答 "+(m==="full"?"8":"6")+" 題，先播音檔才能作答，答錯可重試（4 分）→ 快速複誦 8 字，預告小燈籠故事（1 分）。高年級打開「追加 4 字」並聽例句 I like dumplings.";
  teacherNotes.u2="看封面預測 Who is this?（2 分）→ 分幕播放音檔、跟讀關鍵句"+(m==="full"?"（7 分）→ 理解題 3 題（2 分）":"精簡版只播第 1、2、4、6 幕、跳過理解題")+"→ 祝福句型跟讀、I see a ___ 替換、兩人互說（4 分）→ 全班齊唸結尾祝福（1 分）。中年級只跟讀；高年級加 I wish you good luck! 與理解題口頭回答。";
  teacherNotes.u3="說明規則、齊喊祝福語（1 分）→ 年貨配對限時挑戰，配對成功會播單字音檔（"+(m==="full"?"5":"4")+" 分）→ 紅包抽抽樂，抽到唸出、分組互說（4 分）→ 煙火結尾齊唸 Happy Lunar New Year!（2 分）。純趣味不計分也可以。";
 }
